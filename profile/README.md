@@ -218,12 +218,22 @@ The next stage is therefore not simply about adding more inspectors. It is about
 
 Browse the organisation for individual applets, Hub components, experiments and source releases:
 
-**https://github.com/linspectacles/**
+GitHub: **https://github.com/linspectacles/**
+
+COPR: **https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/**
 
 Each repository documents its own current status, dependencies, version and usage.
+
+Hub: **https://github.com/linspectacles/linspectacles-hub**
+
+Hub Modules: **https://github.com/linspectacles/linspectacles-modules**
+
+Metapackages: **https://github.com/linspectacles/linspectacles-metapackages**
 
 ---
 
 ## Philosophy in one line
 
 **Expose the subsystem. Preserve the evidence. Keep the tool focused.**
+
+Website: **https://linspectacles.neocities.org**
