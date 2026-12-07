@@ -1,0 +1,46 @@
+name: Sync organisation profile
+
+on:
+  schedule:
+    - cron: '15 4 * * *'
+      timezone: Europe/London
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-organisation-profile
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'linspectacles/.github'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out organisation profile repository
+        uses: actions/checkout@v4
+      - name: Fetch and synchronise the authoritative README
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          curl --fail --silent --show-error --location --retry 3 \
+            --max-time 60 \
+            https://raw.githubusercontent.com/linspectacles/linspectacles/main/README.md \
+            --output "$tmp"
+          test -s "$tmp"
+          grep -qx '# LinSpectacles' <(head -n 1 "$tmp")
+          mkdir -p profile
+          if cmp -s "$tmp" profile/README.md; then
+            echo 'Profile already up to date.'
+            exit 0
+          fi
+          cp "$tmp" profile/README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- profile/README.md
+          git commit -m 'Synchronise LinSpectacles organisation profile'
+          git push
