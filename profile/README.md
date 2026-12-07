@@ -37,7 +37,6 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Kernel
 
-- **[Network State](https://github.com/linspectacles/network-state)** — Inspects kernel-reported interfaces, addresses, routes, routing rules, neighbours and logical link relationships through read-only iproute2 JSON snapshots.
 - **[Cgroups Inspector](https://github.com/linspectacles/cgroups-inspector)** — Browses the cgroup v2 hierarchy, membership, controllers, limits, accounting, events and pressure without becoming a cgroup-management tool.
 - **[CPU Vulnerabilities](https://github.com/linspectacles/cpu-vulnerabilities)** — Reports CPU vulnerability and mitigation status directly from `/sys/devices/system/cpu/vulnerabilities`, preserving the kernel's own status text.
 - **[Crypto Registry](https://github.com/linspectacles/crypto-registry)** — Exposes the Linux Kernel Crypto API registry reported by `/proc/crypto`, preserving separate registered implementations and their metadata.
@@ -48,6 +47,7 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 - **[Kernel Ring Buffer](https://github.com/linspectacles/kernel-ring-buffer)** — Inspects the native kernel printk ring buffer from `/dev/kmsg`, preserving record fields that formatted output can hide.
 - **[Kernel Tunables](https://github.com/linspectacles/kernel-tunables)** — Safely browses the runtime kernel parameter namespace exposed through `/proc/sys` without modifying tunables.
 - **[Namespace Inspector](https://github.com/linspectacles/namespace-inspector)** — Browses Linux namespace identities and process membership using procfs references and nsfs relationship ioctls.
+- **[Network State](https://github.com/linspectacles/network-state)** — Inspects kernel-reported interfaces, addresses, routes, routing rules, neighbours and logical link relationships through read-only iproute2 JSON snapshots.
 - **[Scheduler Inspector](https://github.com/linspectacles/scheduler-inspector)** — Inspects per-thread scheduling policy and affinity, scheduler accounting, per-CPU schedstat state, scheduling domains and global scheduler context.
 - **[SELinux Inspector](https://github.com/linspectacles/selinux-inspector)** — Inspects SELinux status, contexts, policy inventories, recent denials and file-context expectations with optional narrow helper-backed visibility.
 - **[Timekeeping Inspector](https://github.com/linspectacles/timekeeping-inspector)** — Inspects Linux clocks, the active kernel clocksource, synchronization/time-discipline state and RTC devices.
@@ -61,13 +61,13 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Userland
 
-- **[Udev Inspector](https://github.com/linspectacles/udev-inspector)** — Inspects the userspace udev database, properties, recorded device links, on-disk rules, hardware databases, configuration and explicitly captured processed events.
 - **[Autostart Inspector](https://github.com/linspectacles/autostart-inspector)** — Inventories configured automatic-start and scheduled-launch entries across systemd, XDG autostart, cron, anacron and supported legacy mechanisms.
 - **[Coredumps Inspector](https://github.com/linspectacles/coredumps-inspector)** — Inspects coredump records and metadata visible through `systemd-coredump` / `coredumpctl`.
 - **[D-Bus Inspector](https://github.com/linspectacles/dbus-inspector)** — Explores system and session D-Bus names, connections, object paths, interfaces and declared members without activating services or invoking methods.
 - **[Login Inspector](https://github.com/linspectacles/login-inspector)** — Inspects the current `systemd-logind` model of sessions, users, seats and manager properties.
 - **[Resolver Inspector](https://github.com/linspectacles/resolver-inspector)** — Inspects Linux name-resolution configuration and state through active systemd-resolved data or conventional resolver/NSS fallback context.
 - **[Resource Monitor](https://github.com/linspectacles/linux-resmon)** — Live CPU, memory, disk and network monitoring with Linux-native process, service, handle, memory, storage and socket views plus a parallel TUI.
+- **[Udev Inspector](https://github.com/linspectacles/udev-inspector)** — Inspects the userspace udev database, properties, recorded device links, on-disk rules, hardware databases, configuration and explicitly captured processed events.
 - **[Virtualisation Inspector](https://github.com/linspectacles/virtualisation-inspector)** — Inspects Linux virtualisation capabilities, read-only libvirt connections, managed virtual machines and guest-environment evidence.
 
 ### Shell & Terminal
