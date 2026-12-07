@@ -18,6 +18,7 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Hardware
 
+- **[Audio Inspector](https://github.com/linspectacles/audio-inspector)** — Inspects kernel ALSA cards, PCM and MIDI interfaces and current-user PipeWire/native PulseAudio devices, endpoints, streams and links without playing or recording audio.
 - **[Block Devices](https://github.com/linspectacles/block-devices)** — Inspects Linux block-device topology, geometry and mappings from sysfs, with explicit selected-device signature inspection.
 - **[GPU Inspector](https://github.com/linspectacles/gpu-inspector)** — Inspects Linux GPU/DRM devices, nodes, visible process clients, per-client memory regions and reported cumulative engine counters from sysfs and procfs.
 - **[Hardware Topology](https://github.com/linspectacles/hardware-topology)** — Maps CPU/cache locality, PCI devices, NUMA structure and IOMMU groups.
@@ -36,6 +37,7 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Kernel
 
+- **[Network State](https://github.com/linspectacles/network-state)** — Inspects kernel-reported interfaces, addresses, routes, routing rules, neighbours and logical link relationships through read-only iproute2 JSON snapshots.
 - **[Cgroups Inspector](https://github.com/linspectacles/cgroups-inspector)** — Browses the cgroup v2 hierarchy, membership, controllers, limits, accounting, events and pressure without becoming a cgroup-management tool.
 - **[CPU Vulnerabilities](https://github.com/linspectacles/cpu-vulnerabilities)** — Reports CPU vulnerability and mitigation status directly from `/sys/devices/system/cpu/vulnerabilities`, preserving the kernel's own status text.
 - **[Crypto Registry](https://github.com/linspectacles/crypto-registry)** — Exposes the Linux Kernel Crypto API registry reported by `/proc/crypto`, preserving separate registered implementations and their metadata.
@@ -59,6 +61,7 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Userland
 
+- **[Udev Inspector](https://github.com/linspectacles/udev-inspector)** — Inspects the userspace udev database, properties, recorded device links, on-disk rules, hardware databases, configuration and explicitly captured processed events.
 - **[Autostart Inspector](https://github.com/linspectacles/autostart-inspector)** — Inventories configured automatic-start and scheduled-launch entries across systemd, XDG autostart, cron, anacron and supported legacy mechanisms.
 - **[Coredumps Inspector](https://github.com/linspectacles/coredumps-inspector)** — Inspects coredump records and metadata visible through `systemd-coredump` / `coredumpctl`.
 - **[D-Bus Inspector](https://github.com/linspectacles/dbus-inspector)** — Explores system and session D-Bus names, connections, object paths, interfaces and declared members without activating services or invoking methods.
@@ -96,7 +99,13 @@ The index follows the **Linux system-layer model used by Applet Organizer**. Emp
 
 ### Multi-Layer
 
+- **[Config Inspector](https://github.com/linspectacles/config-inspector)** — Discovers Linux configuration candidates across system, user, vendor and runtime scopes, with metadata, bounded text inspection and optional narrow privileged access.
 - **[Problem Finder](https://github.com/linspectacles/problem-finder)** — Explicitly scans a fixed 90-check catalogue across 15 Linux problem categories, with searchable/filterable findings and optional narrow helper-backed visibility.
+
+### Documentation
+
+- **[Info Explorer](https://github.com/linspectacles/info-explorer)** — Browses, searches and reads locally installed GNU Info manuals and nodes through an explicitly acquired index and reference navigation.
+- **[Manpage Explorer](https://github.com/linspectacles/manpage-explorer)** — Browses, searches and reads locally installed Linux manual pages with section filtering, local rendering and cross-reference navigation.
 
 ---
 
@@ -148,16 +157,16 @@ LinSpectacles applets share a common interaction language — inventory, search/
 The **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** is the optional host/workbench for the applet family.
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/linspectacles-hub.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/hub/linspectacles-hub.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/linspectacles-hub.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/hub/linspectacles-hub.png"
       alt="LinSpectacles Hub screenshot"
       width="900"
     >
   </a>
 </p>
 
-The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[LinSpectacles Modules](https://github.com/linspectacles/linspectacles-modules)** repository.
+The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[Modules](https://github.com/linspectacles/linspectacles/tree/main/modules)** directory of the central LinSpectacles repository.
 
 Hub modules include capabilities such as:
 
@@ -190,11 +199,12 @@ sudo dnf install linspectacles-full
 
 The metapackages can also be installed separately:
 
-- `linspectacles` — installs the Hub and recommends the official Hub Modules.
-- `linspectacles-applets` — installs the complete official applet collection.
+- `linspectacles` — recommends the Hub and the official Hub Modules metapackage.
+- `linspectacles-applets` — recommends the complete official applet collection.
+- `linspectacles-modules` — recommends all six official Hub Modules.
 - `linspectacles-full` — installs the complete LinSpectacles suite through `linspectacles` and `linspectacles-applets`.
 
-Individual Hub, module and applet packages remain independently installable. Metapackage sources are maintained in **[LinSpectacles Metapackages](https://github.com/linspectacles/linspectacles-metapackages)**.
+With standard DNF weak-dependency settings, recommended packages are installed by default. Individual Hub, module and applet packages remain independently installable and removable. Metapackage sources are maintained in **[Metapackages](https://github.com/linspectacles/linspectacles/tree/main/metapackages)** in the central LinSpectacles repository.
 
 ---
 
@@ -226,9 +236,9 @@ Each repository documents its own current status, dependencies, version and usag
 
 Hub: **https://github.com/linspectacles/linspectacles-hub**
 
-Hub Modules: **https://github.com/linspectacles/linspectacles-modules**
+Hub Modules: **https://github.com/linspectacles/linspectacles/tree/main/modules**
 
-Metapackages: **https://github.com/linspectacles/linspectacles-metapackages**
+Metapackages: **https://github.com/linspectacles/linspectacles/tree/main/metapackages**
 
 ---
 
