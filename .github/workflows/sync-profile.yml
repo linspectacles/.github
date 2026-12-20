@@ -32,7 +32,7 @@ jobs:
             https://raw.githubusercontent.com/linspectacles/linspectacles/main/README.md \
             --output "$tmp"
           test -s "$tmp"
-          grep -qx '# LinSpectacles' <(head -n 1 "$tmp")
+          grep -Fxq '# LinSpectacles' "$tmp"
           mkdir -p profile
           if cmp -s "$tmp" profile/README.md; then
             echo 'Profile already up to date.'
