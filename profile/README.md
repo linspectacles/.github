@@ -1,20 +1,28 @@
+<p align="center">
+  <img src="https://github.com/linspectacles/linspectacles-hub/blob/0741e00f0cc930cbd6a8cd68562fc0f9dc2e458b/linspectacles/assets/linspectacles-logo.png" alt="LinSpectacles penguin X-ray roundel" width="180">
+</p>
+
 # LinSpectacles
 
-**Focused Linux inspection tools for people who want to see what the system is actually reporting.**
+**Linux Inspection Suite — Expose. Explore. Explain.**
+
+> Focused Linux inspection tools for people who want to see what the system is actually reporting. Design principles are: **Expose the subsystem. Preserve the evidence. Keep the tools focused.**
+
+Repository: **https://github.com/linspectacles/**
+
+### What is LinSpectacles?
 
 LinSpectacles is an open-source family of graphical Linux inspectors built around a simple idea: **one subsystem, one focused tool, one honest view of the underlying data**.
 
-Rather than hiding Linux behind generic dashboards, LinSpectacles gives familiar system interfaces a clear graphical face — while preserving their native terminology, provenance, and boundaries.
+Rather than hiding Linux behind generic dashboards, LinSpectacles gives familiar command-line interfaces a clear graphical face — while preserving their native terminology, provenance, and boundaries.
 
-The project includes standalone inspectors, live monitoring tools, and the **LinSpectacles Hub**, which brings them together without making the individual applets dependent on the Hub.
+The project includes several standalone inspectors (the Applets) and a few live monitoring tools (such as the **[LinSpectacles Resource Monitor](https://github.com/linspectacles/linux-resmon)**), and the **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)**, which brings them together for easier access without making the individual applets dependent on itself.
 
 ---
 
 ## Applets
 
-Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit.
-
-The index follows the **Linux system-layer model used by Applet Organizer**. Empty layers are omitted here to keep the organisation profile compact.
+Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit. The index below follows a **Linux system-layer model** (also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)**).
 
 ### Hardware
 
@@ -124,7 +132,7 @@ A good applet should be able to answer:
 
 The project may take inspiration from tools on other operating systems, but it does not rename Linux concepts simply to imitate them.
 
-Linux data should remain recognisably Linux.
+> Linux data should remain recognisably Linux.
 
 ### Read-only by default
 
@@ -156,6 +164,8 @@ LinSpectacles applets share a common interaction language — inventory, search/
 
 The **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** is the optional host/workbench for the applet family.
 
+The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[Modules](https://github.com/linspectacles/linspectacles/tree/main/modules)** directory of the central LinSpectacles repository.
+
 <p align="center">
   <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/hub/linspectacles-hub.png">
     <img
@@ -166,26 +176,46 @@ The **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** 
   </a>
 </p>
 
-The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[Modules](https://github.com/linspectacles/linspectacles/tree/main/modules)** directory of the central LinSpectacles repository.
-
 Hub modules include capabilities such as:
 
-- **Applet Organizer**
-- **Boot Environment**
-- **Encyclopedia & What’s This?**
-- **Privileged Helpers**
-- **System Identity**
-- **System Pulse**
+- **Applet Organizer** — Favourites and Linux 13-System-stack Layers for applet navigation.
+- **Boot Environment** — Adds a Dashboard widget with current boot ID, kernel, command line, firmware and boot-loader context.
+- **Encyclopedia & What’s This?** — Hundreds offline Linux definitions, source records, and contextual help.
+- **Privileged Helpers** — Management and provenance of optional applet-declared helpers.
+- **System Identity** — Adds a Dashboard widget with distribution, derived system age, kernel, hostname, desktop and session.
+- **System Pulse** — Adds a Dashboard widget with live uptime, memory, thermals, I/O pressure, network throughput and battery summary.
 
 The architectural rule is simple:
 
 > **Inspectors inspect Linux. Hub modules enhance the workbench.**
 
+The Hub can run directly from source on **any Linux distro**, as well as RPM-native through COPR; the Hub is also compatible with **[Suite Pythoine](https://github.com/pythoine/)** so it can run as a Pythoine managed extension.
+
 ---
 
-## Installing LinSpectacles
+## Running LinSpectacles
 
-LinSpectacles is published for Fedora through COPR. Enable the repository:
+LinSpectacles components were designed to be portable and can run directly from source on **any Linux distro** meeting the minimum requirements — by default, Python3 and PyQt6.
+
+### Directly from soure
+
+On any extracted LinSpectacles applet root folder:
+
+```bash
+python3 standalone.py
+```
+
+Additionally, applets can be installed into the Hub by ```.zip``` drag-and-drop onto the Dashboard or via its intuitive graphical interface. Once installed, they can simply be launched through the Sidebar.
+
+On the extracted LinSpectacles Hub root folder:
+
+```bash
+python3 main.py
+```
+
+### Install as RPM-native packages
+
+LinSpectacles is additionally published for Fedora-based distros through **[COPR](https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/)**. Enable the repository:
 
 ```bash
 sudo dnf copr enable brunonlinespace/linspectacles
@@ -224,26 +254,47 @@ The next stage is therefore not simply about adding more inspectors. It is about
 
 ---
 
-## Repositories
+## Author
 
-Browse the organisation for individual applets, Hub components, experiments and source releases:
+LinSpectacles and the surrounding software family are independent
+open-source projects created under the **[brunonlinespace](https://github.com/brunonlinespace/)** identity. You can visit my website: [brunonlinespace.neocities.org](https://brunonlinespace.neocities.org/)
 
-GitHub: **https://github.com/linspectacles/**
-
-COPR: **https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/**
-
-Each repository documents its own current status, dependencies, version and usage.
-
-Hub: **https://github.com/linspectacles/linspectacles-hub**
-
-Hub Modules: **https://github.com/linspectacles/linspectacles/tree/main/modules**
-
-Metapackages: **https://github.com/linspectacles/linspectacles/tree/main/metapackages**
+Copyright © 2026 Bruno G. Machado
 
 ---
 
-## Philosophy in one line
+## License
 
-**Expose the subsystem. Preserve the evidence. Keep the tool focused.**
+See the `LICENSE` file included with the source distribution for the
+license applicable to this repository.
 
-Website: **https://linspectacles.neocities.org**
+Individual applications distributed through or recognised by
+LinSpectacles may have their own licensing information and remain
+independently maintained sub-projects.
+
+---
+
+## Important Links
+
+Browse the organisation for individual applets, experiments and source releases:
+
+- LinSpectacles GitHub: **https://github.com/linspectacles/**
+- LinSpectacles Website: **https://linspectacles.neocities.org**
+
+Each applet repository documents its own current status, dependencies, version and usage. LinSpectacles Hub and its components are available here:
+
+- LinSpectacles Hub: **https://github.com/linspectacles/linspectacles-hub**
+- LinSpectacles Hub Modules: **https://github.com/linspectacles/linspectacles/tree/main/modules**
+
+LinSpectacles should work on **all Linux distributions** supporting the established requiremements. Additionally, RPM-native packages are provided for Fedora-based distros:
+
+- LinSpectacles Metapackages on GitHub: **https://github.com/linspectacles/linspectacles/tree/main/metapackages**
+- LinSpectacles Repository on COPR: **https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/**
+
+---
+
+<p align="center">
+  <strong>LinSpectacles — Linux Inspection Suite</strong><br>
+  Expose. Explore. Explain.<br>
+  <a href="https://linspectacles.neocities.org">Visit the Website</a>
+</p>
