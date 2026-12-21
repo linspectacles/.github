@@ -132,7 +132,7 @@ A good applet should be able to answer:
 
 The project may take inspiration from tools on other operating systems, but it does not rename Linux concepts simply to imitate them.
 
-> Linux data should remain recognisably Linux.
+> **Linux data should remain recognisably Linux.**
 
 ### Read-only by default
 
