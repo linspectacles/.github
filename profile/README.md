@@ -28,7 +28,7 @@ The project includes several standalone inspectors (the Applets) and a few live 
 
 Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit.
 
-The index below follows a straightforward **Linux system-layer model**, also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)** module.
+The index below follows a straightforward **Linux system-layer model**, also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/applet_organizer)** module.
 
 ### Hardware
 
@@ -178,12 +178,12 @@ By breaking the barriers that oftentimes extensive and obscure commands may brin
 
 The **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** is the optional host/workbench for the applet family.
 
-The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[Modules](https://github.com/linspectacles/linspectacles/tree/main/modules)** directory of the central LinSpectacles repository.
+The applets remain independently useful. The Hub adds shared navigation and optional modules without turning standalone inspectors into tightly coupled components. The six official Hub Modules are maintained in the **[Modules](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules)** directory of the central LinSpectacles repository.
 
 <p align="center">
-  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/hub/linspectacles-hub.png">
+  <a href="https://linspectacles.github.io/screenshots/hub/linspectacles-hub.png">
     <img
-      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/hub/linspectacles-hub.png"
+      src="https://linspectacles.github.io/screenshots/hub/linspectacles-hub.png"
       alt="LinSpectacles Hub screenshot"
       width="900"
     >
@@ -192,12 +192,12 @@ The applets remain independently useful. The Hub adds shared navigation and opti
 
 Hub modules include capabilities such as:
 
-- **Applet Organizer** — Favourites and Linux 13-System-stack Layers for applet navigation.
-- **Boot Environment** — Adds a Dashboard widget with current boot ID, kernel, command line, firmware and boot-loader context.
-- **Encyclopedia & What’s This?** — Hundreds offline Linux definitions, source records, and contextual help.
-- **Privileged Helpers** — Management and provenance of optional applet-declared helpers.
-- **System Identity** — Adds a Dashboard widget with distribution, derived system age, kernel, hostname, desktop and session.
-- **System Pulse** — Adds a Dashboard widget with live uptime, memory, thermals, I/O pressure, network throughput and battery summary.
+- **[Applet Organizer](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/applet_organizer)** — Favourites and Linux 13-System-stack Layers for applet navigation.
+- **[Boot Environment](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/boot_environment)** — Adds a Dashboard widget with current boot ID, kernel, command line, firmware and boot-loader context.
+- **[Encyclopedia & What’s This?](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/encyclopedia)** — Hundreds offline Linux definitions, source records, and contextual help.
+- **[Privileged Helpers](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/privileged_helpers)** — Management and provenance of optional applet-declared helpers.
+- **[System Identity](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/system_identity)** — Adds a Dashboard widget with distribution, derived system age, kernel, hostname, desktop and session.
+- **[System Pulse](https://github.com/linspectacles/linspectacles.github.io/tree/main/modules/system_pulse)** — Adds a Dashboard widget with live uptime, memory, thermals, I/O pressure, network throughput and battery summary.
 
 The architectural rule is simple:
 
@@ -248,7 +248,7 @@ The metapackages can also be installed separately:
 - `linspectacles-modules` — recommends all six official Hub Modules.
 - `linspectacles-full` — installs the complete LinSpectacles suite through `linspectacles` and `linspectacles-applets`.
 
-With standard DNF weak-dependency settings, recommended packages are installed by default. Individual Hub, module and applet packages remain independently installable and removable. Metapackage sources are maintained in **[Metapackages](https://github.com/linspectacles/linspectacles/tree/main/metapackages)** in the central LinSpectacles repository.
+With standard DNF weak-dependency settings, recommended packages are installed by default. Individual Hub, module and applet packages remain independently installable and removable. Metapackage sources are maintained in **[Metapackages](https://github.com/linspectacles/linspectacles.github.io/tree/main/metapackages)** in the central LinSpectacles repository.
 
 > [!NOTE]
 > Further expansion into DEB-based systems is being explored as a second distribution vehicle.
@@ -304,16 +304,16 @@ independently maintained sub-projects.
 Browse the organisation for individual applets, experiments and source releases:
 
 - **LinSpectacles GitHub: https://github.com/linspectacles**
-- **LinSpectacles Website: https://linspectacles.neocities.org**
+- **LinSpectacles Website: https://linspectacles.github.io**
 
 Each applet repository documents its own current status, dependencies, version and usage. LinSpectacles Hub and its components are available here:
 
 - **LinSpectacles Hub: https://github.com/linspectacles/linspectacles-hub**
-- **LinSpectacles Hub Modules: https://github.com/linspectacles/linspectacles/tree/main/modules**
+- **LinSpectacles Hub Modules: https://github.com/linspectacles/linspectacles.github.io/tree/main/modules**
 
 LinSpectacles should work on **all Linux distributions** supporting the established requirements. Additionally, RPM-native packages are provided for Fedora-based distros:
 
-- **LinSpectacles Metapackages on GitHub: https://github.com/linspectacles/linspectacles/tree/main/metapackages**
+- **LinSpectacles Metapackages on GitHub: https://github.com/linspectacles/linspectacles.github.io/tree/main/metapackages**
 - **LinSpectacles Repository on COPR: https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles**
 
 ---
@@ -321,5 +321,5 @@ LinSpectacles should work on **all Linux distributions** supporting the establis
 <p align="center">
   <strong>LinSpectacles — Linux Inspection Suite</strong><br>
   Expose. Explore. Explain.<br>
-  <a href="https://linspectacles.neocities.org">Visit the Website</a>
+  <a href="https://linspectacles.github.io">Visit the Website</a>
 </p>
