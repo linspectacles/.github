@@ -304,7 +304,7 @@ independently maintained sub-projects.
 Browse the organisation for individual applets, experiments and source releases:
 
 - **LinSpectacles GitHub: https://github.com/linspectacles**
-- **LinSpectacles Website: https://linspectacles.github.io**
+- **LinSpectacles Website: https://linspectacles.neocities.org**
 
 Each applet repository documents its own current status, dependencies, version and usage. LinSpectacles Hub and its components are available here:
 
